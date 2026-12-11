@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eef0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Heliumballon</title>
+<meta name="claude:search" content="Ein persönliches Erfolgstagebuch im Stil einer Papier-Collage mit gerissenen Aquarellpapier-Schichten: Wolken, Sonne, Hügel, Fluss, ein blühender Baum, ein rotes Haus und Schafe. Man tippt auf das Plus und notiert, worauf man stolz ist. Jeder Eintrag füllt den Heliumballon einer jungen Frau mit Locken, bis er den ganzen Bildschirm einnimmt. Mit Schweben steigt sie in den Himmel und bleibt dort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, handgemacht, ermutigend – ein Bastelbild, das man in der Hand hält
+   IDEA: eine Collage aus gerissenem, bemaltem Aquarellpapier; jeder Eintrag ein Stück mehr Luft
+   PICTURE: Hochformat-Landschaft in Schichten (Wolken, Sonne, Berge, Haus, Fluss, Blütenbaum, Schafe), vorn die Frau mit Ballon
+   COLOUR and TYPE: Papierweiß, Altrosa, Ocker, Salbei, Flussblau, Haus-Rot; Caveat + Nunito
+   LAYOUT: fürs Handy gebaut; am Rechner als Karte in der Mitte. Unten eine Papierleiste: Einträge · Plus · Schweben */
+:root{color-scheme:light dark;--bar:86px;
+--room:light-dark(#e8dfd6,#15131c);--paper:light-dark(#fbf7f0,#24212c);--ink:light-dark(#3b2f2c,#f1ebe4);--mute:light-dark(#7a6b66,#b9aea8);
+--rose:#d4596c;--blue:#7fb6d9;--ochre:#e2b552;--sage:#9dbf8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--room) 70%,#fff8),var(--room));color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:2.5px dashed var(--ink);outline-offset:3px}
+.app{position:fixed;top:0;bottom:0;left:50%;width:min(100%,500px);transform:translateX(-50%);overflow:hidden;background:#f3eef0}
+@media(min-width:620px){.app{top:3vh;bottom:3vh;border-radius:6px;box-shadow:0 20px 60px rgba(40,25,20,.25),0 2px 6px rgba(40,25,20,.15)}}
+.scene{position:absolute;inset:0 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.title{position:absolute;left:18px;top:max(env(safe-area-inset-top),12px);z-index:2;margin:0;font:700 40px/1 Caveat,cursive;color:#3b2f2c;pointer-events:none;text-shadow:0 1px 0 #fff8}
+.note{position:absolute;left:50%;top:max(env(safe-area-inset-top),14px);transform:translateX(-50%) rotate(-1.5deg);z-index:2;font:700 23px/1.15 Caveat,cursive;text-align:center;color:#3b2f2c;background:#fbf7f0;padding:6px 14px;box-shadow:0 2px 6px rgba(40,25,20,.25);display:none;width:max-content;max-width:88%;margin:0}
+.full .note{display:block}.full .title{display:none}
+.mv{transition:transform 5.5s cubic-bezier(.45,0,.2,1)}
+.floating #land,.floating #front{transform:translateY(640px)}.floating #upper{transform:translateY(900px)}.floating #rig{transform:translateY(-130px)}
+.floating #bob{animation:bob 6s ease-in-out infinite}
+.kl,.kr{transform-box:fill-box;transform-origin:50% 0}
+.floating .kl{animation:kick 3.2s ease-in-out infinite}.floating .kr{animation:kick 3.2s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes kick{50%{transform:rotate(8deg)}}
+.night{fill:light-dark(transparent,#161b44);opacity:.42;pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding:6px 16px env(safe-area-inset-bottom);background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:3;filter:drop-shadow(0 -3px 4px rgba(40,25,20,.18))}
+.bar::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:var(--paper);clip-path:polygon(0 60%,4% 30%,8% 70%,13% 20%,17% 55%,22% 35%,27% 75%,31% 25%,36% 60%,41% 30%,46% 70%,50% 15%,55% 55%,60% 35%,64% 80%,69% 30%,74% 55%,78% 20%,83% 65%,88% 35%,92% 70%,96% 25%,100% 50%,100% 100%,0 100%)}
+.side{font:700 23px Caveat,cursive;padding:0 4px;justify-self:start;display:flex;gap:6px;align-items:center}
+.bar>:last-child{justify-self:end}
+.plus{width:70px;height:70px;border-radius:50% 46% 52% 48%/48% 52% 47% 53%;background:radial-gradient(circle at 35% 30%,#f2a0a8,var(--rose) 60%,#b8435a);color:#fff;display:grid;place-items:center;margin-top:-34px;box-shadow:0 0 0 4px var(--paper),0 6px 12px rgba(60,20,30,.3);transition:transform .15s}
+.plus:active{transform:scale(.93)}
+.plus svg{width:30px;height:30px}
+.fly{padding:0 18px;border-radius:8px 14px 10px 16px;background:#cfe3ef;color:#2f3d4a;font:700 23px Caveat,cursive;box-shadow:0 2px 4px rgba(40,25,20,.2);transform:rotate(1.5deg)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:86%;overflow:auto;background:var(--paper);border-radius:4px 4px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.3,.8,.3,1),visibility 0s .35s;box-shadow:0 -6px 24px rgba(40,25,20,.22)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-8px;height:10px;background:var(--paper);clip-path:polygon(0 70%,5% 30%,10% 60%,16% 25%,21% 65%,27% 35%,33% 70%,39% 20%,45% 60%,51% 30%,57% 75%,63% 25%,69% 60%,75% 35%,81% 70%,87% 25%,93% 60%,100% 35%,100% 100%,0 100%)}
+.sheet.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.shade{position:absolute;inset:0;z-index:4;background:rgba(40,25,20,.25);opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet h2{font:700 36px/1.05 Caveat,cursive;margin:0 44px 14px 0}
+.x{position:absolute;right:10px;top:10px;width:44px;font-size:28px;line-height:1}
+.field{width:100%;min-height:54px;border:0;border-bottom:2px solid color-mix(in srgb,var(--ink) 40%,transparent);background:transparent;padding:8px 4px;font:700 26px Caveat,cursive}
+.field::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
+textarea.field{min-height:96px;resize:vertical;line-height:1.3}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.date{flex:1 1 140px;min-height:48px;border:0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;font-size:16px;padding:0 4px;color:var(--mute)}
+.go{font:700 26px Caveat,cursive;border-radius:10px 16px 12px 14px;padding:0 24px;min-height:52px;background:var(--rose);color:#fff;box-shadow:0 3px 6px rgba(60,20,30,.25);transform:rotate(-1deg)}
+.go.b{background:#cfe3ef;color:#2f3d4a}
+.day{margin-top:16px}.day h3{font:700 26px Caveat,cursive;margin:0 0 4px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1.2px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.dot{width:14px;height:16px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;background:var(--rose)}
+.dot.durchbruch{background:linear-gradient(135deg,var(--ochre),#9b7fc6);width:18px;height:20px}
+li .t{overflow-wrap:anywhere}li small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+li .acts{display:flex}li .acts button{padding:0 7px;color:var(--mute);font-weight:600;font-size:14px;text-decoration:underline}
+li input{width:100%;min-height:40px;border:0;border-bottom:2px solid var(--rose);background:transparent;padding:0 4px;font-size:16px}
+.empty{color:var(--mute);padding:12px 0}
+.floatnote{font:700 24px Caveat,cursive;margin:0 0 6px}
+details{margin-top:26px;color:var(--mute)}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details textarea{width:100%;min-height:90px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:8px;background:transparent;padding:8px;font-size:14px}
+.toast{position:absolute;left:50%;bottom:calc(var(--bar) + 30px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#3b2f2c;color:#fbf7f0;border-radius:10px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;transition:.3s;z-index:6;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.toast button{background:var(--rose);color:#fff;border-radius:8px;padding:0 12px;min-height:36px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.mv{transition-duration:.01s}.floating #bob,.floating .kl,.floating .kr{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<h1 class="title">Heliumballon</h1>
+<p class="note">Dein Ballon füllt den ganzen Himmel. Zeit zu schweben?</p>
+<div class="scene">
+<svg id="svg" viewBox="-200 0 800 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Papier-Collage: eine junge Frau mit Locken hält einen Heliumballon, hinter ihr Hügel, ein Fluss, ein blühender Baum, ein rotes Haus und Schafe">
+<defs>
+  <filter id="pp" x="-8%" y="-8%" width="116%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="r" scale="4" xChannelSelector="R" yChannelSelector="G" result="t"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .05" numOctaves="3" seed="8" result="w"/>
+    <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.7 0 0 0 .42" result="wl"/>
+    <feComposite in="wl" in2="t" operator="in" result="wt"/>
+    <feMerge result="m"><feMergeNode in="t"/><feMergeNode in="wt"/></feMerge>
+    <feDropShadow in="m" dx=".6" dy="2.2" stdDeviation="1.8" flood-color="#3a2418" flood-opacity=".3"/>
+  </filter>
+  <filter id="pd" x="-8%" y="-8%" width="116%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="11" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="r" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="t"/>
+    <feDropShadow in="t" dx=".4" dy="1.4" stdDeviation="1" flood-color="#3a2418" flood-opacity=".3"/>
+  </filter>
+  <path id="cA" d="M-80 30C-92 0-50-22-20-8C-2-40 62-40 76-10C112-20 140 8 122 34Z"/>
+  <path id="cB" d="M-60 22C-64-2-26-16-2-4C14-26 62-22 68 2C92-2 104 20 88 30Z"/>
+  <path id="blade" d="M0 0C-3-30-1-60 4-80C6-60 6-30 4 0Z"/>
+  <g id="sheep"><path d="M-14 14v16M-4 16v16M10 16v15M20 13v16" stroke="#2b2422" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="4" cy="0" rx="32" ry="22" fill="#f6f3f2" stroke="#fffaf2" stroke-width="3" paint-order="stroke"/>
+    <path d="M-12-6c3-5 8-5 10 0M4-12c3-5 8-5 10 0M10 4c3-5 8-5 10 0M-8 8c3-5 8-5 10 0M18-8c2-4 6-4 8 0" fill="none" stroke="#a99bc8" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="-30" cy="-6" rx="11" ry="13" fill="#2b2422" transform="rotate(14 -30 -6)"/>
+    <ellipse cx="-40" cy="-12" rx="6" ry="3" fill="#2b2422" transform="rotate(-25 -40 -12)"/><ellipse cx="-20" cy="-15" rx="6" ry="3" fill="#2b2422" transform="rotate(25 -20 -15)"/>
+    <circle cx="-34" cy="-8" r="1.8" fill="#fff"/><circle cx="-26" cy="-8" r="1.8" fill="#fff"/></g>
+</defs>
+
+<rect x="-200" width="800" height="760" fill="#f3eef0"/>
+<g filter="url(#pp)">
+  <use href="#cB" x="10" y="100" fill="#dfe8ec" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cA" x="250" y="86" fill="#e5edf0" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+</g>
+<g filter="url(#pp)"><circle cx="300" cy="118" r="40" fill="#f4cf62" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/></g>
+<g fill="none" stroke="#d6993a" stroke-width="1.6" stroke-linecap="round"><path d="M300 118m-4 0a4 4 0 1 1 8 0a8 8 0 1 1-16 0a12 12 0 1 1 24 0a16 16 0 1 1-32 0"/></g>
+<g fill="#c4793a"><circle cx="278" cy="96" r="1.2"/><circle cx="322" cy="104" r="1.2"/><circle cx="286" cy="142" r="1.2"/><circle cx="318" cy="138" r="1.2"/><circle cx="300" cy="90" r="1.2"/><circle cx="330" cy="122" r="1.2"/></g>
+<g filter="url(#pp)">
+  <use href="#cB" x="300" y="170" fill="#eaf0f1" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cB" x="70" y="200" fill="#e7edef" stroke="#fffaf2" stroke-width="4" paint-order="stroke" transform="scale(.8)"/>
+</g>
+<path d="M226 220q4-4 8 0q4-4 8 0M250 206q3-3 6 0q3-3 6 0M120 236q3-3 6 0q3-3 6 0" fill="none" stroke="#9a7fbf" stroke-width="1.6" stroke-linecap="round"/>
+
+<g id="upper" class="mv" filter="url(#pp)">
+  <use href="#cA" x="60" y="-720" fill="#e5edf0" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cB" x="320" y="-640" fill="#dfe8ec" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cA" x="300" y="-460" fill="#eaf0f1" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cB" x="20" y="-510" fill="#e2eaee" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cB" x="200" y="-370" fill="#eef3f4" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cA" x="40" y="-300" fill="#e3ebef" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cB" x="330" y="-230" fill="#e8eef1" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+  <use href="#cA" x="190" y="-170" fill="#edf2f3" stroke="#fffaf2" stroke-width="4" paint-order="stroke"/>
+</g>
+
+<g id="land" class="mv">
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-200 390L-80 330L30 352L140 300L250 342L350 308L600 372V440H-200Z" fill="#94bf9f"/>
+  </g>
+  <path d="M120 330l22-22M132 336l22-24M146 340l20-24M160 344l18-22M300 330l26-18M314 336l24-18M328 340l22-18M50 356l14-10M62 360l14-10" stroke="#6d9e7f" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-200 405Q20 360 170 392T600 382V460H-200Z" fill="#c2d495"/>
+    <path d="M-200 438Q90 405 230 428T600 420V520H-200Z" fill="#e6c96e"/>
+  </g>
+  <path d="M-10 452q30-8 60-2M60 470q40-10 80-2M200 446q30-6 60 0M250 470q40-8 90 0" stroke="#b99a3e" stroke-width="1.4" fill="none" opacity=".7"/>
+  <g filter="url(#pd)">
+    <path d="M228 430V396M252 426V388" stroke="#7a5a3e" stroke-width="2"/>
+    <ellipse cx="228" cy="392" rx="11" ry="17" fill="#9cc06a"/><ellipse cx="252" cy="384" rx="10" ry="19" fill="#7fae63"/>
+    <path d="M300 452V396H384V452Z" fill="#a65067"/>
+    <path d="M290 398L316 356H372L394 398Z" fill="#c2414f"/>
+    <rect x="350" y="344" width="12" height="20" fill="#a8364a"/>
+    <rect x="312" y="416" width="16" height="14" fill="#fbf7f0"/><rect x="352" y="416" width="16" height="14" fill="#fbf7f0"/>
+    <path d="M40 444c0-14 26-14 26 0M60 446c0-12 22-12 22 0" fill="#a88bc4"/>
+  </g>
+  <path d="M320 416v14M312 423h16M360 416v14M352 423h16" stroke="#a65067" stroke-width="1.4"/>
+  <path d="M296 390h96M302 380h84M308 370h72M318 398v54M330 398v54M342 398v54M354 398v54M366 398v54M378 398v54" stroke="#8a3446" stroke-width="1" opacity=".55"/>
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-200 500Q-20 468 140 486T420 476T600 486V532Q380 516 200 530T-200 524Z" fill="#5fa8d6"/>
+  </g>
+  <path d="M20 496q16-6 32 0q16 6 32 0M160 508q16-6 32 0q16 6 32 0M300 496q14-6 28 0q14 6 28 0M80 516q12-4 24 0" stroke="#d8eef8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-200 552Q40 518 200 540T600 530V760H-200Z" fill="#c4b55c"/>
+  </g>
+  <g filter="url(#pd)">
+    <path d="M58 600C50 520 66 420 74 330L86 330C88 430 92 520 96 600Z" fill="#4a3b38"/>
+  </g>
+  <path d="M74 360l-28-30M80 380l30-26M78 420l-22-18M84 340l16-24" stroke="#4a3b38" stroke-width="3" stroke-linecap="round"/>
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-30 380C-60 330-40 260 0 240C10 190 70 170 110 200C160 200 190 250 175 300C195 340 170 400 130 405C100 425 40 420 20 405C-10 410-30 400-30 380Z" fill="#c98e84"/>
+  </g>
+  <path d="M74 380l-24-26M78 330l26-22M70 300l-18-20M84 270l14-16" stroke="#4a3b38" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <g fill="#fffaf4" id="blos"></g>
+  <g filter="url(#pp)" stroke="#fffaf2" stroke-width="4" paint-order="stroke">
+    <path d="M-200 640Q60 600 260 626T600 616V760H-200Z" fill="#a9bf63"/>
+    <path d="M-40 700C-40 670 30 664 60 680C90 670 130 684 120 710C110 730-30 730-40 700Z" fill="#f0d9d6"/>
+  </g>
+  <g fill="#d36b86"><circle cx="0" cy="694" r="3"/><circle cx="20" cy="704" r="3"/><circle cx="44" cy="692" r="3"/><circle cx="66" cy="704" r="3"/><circle cx="90" cy="696" r="3"/><circle cx="10" cy="714" r="2.6"/><circle cx="56" cy="716" r="2.6"/></g>
+  <g fill="#e9b54c"><circle cx="230" cy="700" r="3.4"/><circle cx="252" cy="712" r="3.4"/><circle cx="276" cy="702" r="3.4"/><circle cx="300" cy="714" r="3.4"/><circle cx="244" cy="730" r="3.4"/><circle cx="288" cy="732" r="3.4"/></g>
+  <g filter="url(#pd)"><use href="#sheep" transform="translate(372 582) scale(.8)"/><use href="#sheep" transform="translate(318 604)"/></g>
+</g>
+
+<g id="rig" class="mv"><g id="bob">
+  <path id="str" fill="none" stroke="#3b2f2c" stroke-width="1.3" stroke-linecap="round"/>
+  <g filter="url(#pp)"><g id="bal">
+    <path d="M0-4C-30-14-44-46-40-70C-36-96-16-104 0-104C16-104 36-96 40-70C44-46 30-14 0-4Z" fill="#d6596d" stroke="#fffaf2" stroke-width="3.5" paint-order="stroke" vector-effect="non-scaling-stroke"/>
+    <path d="M-25-80C-22-92-12-98-4-98C-12-92-18-84-20-74Z" fill="#f5b2ba"/>
+    <path d="M14-24C26-34 32-48 32-60" fill="none" stroke="#b5405a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <path d="M-6 4L0-6L6 4Z" fill="#b5405a"/>
+  </g></g>
+  <g transform="translate(200 662) scale(1.15)" filter="url(#pd)">
+    <g class="kl"><rect x="-17" y="-64" width="11" height="58" rx="4" fill="#6f8fc7"/><path d="M-22 0h16a4 4 0 0 0-4-7h-8a4 4 0 0 0-4 7z" fill="#fbf7f0"/></g>
+    <g class="kr"><rect x="3" y="-64" width="11" height="58" rx="4" fill="#6585bf"/><path d="M2 0h16a4 4 0 0 0-2-7h-8a4 4 0 0 0-6 7z" fill="#fbf7f0"/></g>
+    <g fill="#b07a48"><circle cx="-16" cy="-140" r="12"/><circle cx="16" cy="-140" r="12"/><circle cx="-20" cy="-124" r="10"/><circle cx="20" cy="-124" r="10"/><circle cx="-17" cy="-110" r="8"/><circle cx="17" cy="-110" r="8"/><circle cx="0" cy="-150" r="18"/></g>
+    <path d="M-20-112C-30-108-22-60-22-58H22C22-60 28-108 18-112C10-116-12-116-20-112Z" fill="#e2a94a"/>
+    <path d="M-17-110C-29-100-31-82-29-66L-22-66C-24-80-22-96-13-104Z" fill="#d89c3e"/>
+    <path d="M12-112C24-120 28-134 29-152L38-150C36-130 31-114 19-104Z" fill="#d89c3e"/>
+    <circle cx="-26" cy="-62" r="5" fill="#f3cdb0"/><circle cx="34" cy="-156" r="5.2" fill="#f3cdb0"/>
+    <rect x="-5" y="-126" width="10" height="14" rx="4" fill="#e9bd9e"/>
+    <ellipse cx="0" cy="-140" rx="14.5" ry="16.5" fill="#f3cdb0"/>
+    <g fill="#c08a55"><circle cx="-12" cy="-156" r="7"/><circle cx="-3" cy="-160" r="7.5"/><circle cx="7" cy="-159" r="7"/><circle cx="14" cy="-152" r="6"/><circle cx="-16" cy="-148" r="5.5"/><circle cx="17" cy="-145" r="5"/></g>
+    <circle cx="-9" cy="-133" r="3.2" fill="#ee9a9a" opacity=".6"/><circle cx="9" cy="-133" r="3.2" fill="#ee9a9a" opacity=".6"/>
+  </g>
+  <g transform="translate(200 662) scale(1.15)" fill="none" stroke="#4a3426" stroke-linecap="round">
+    <circle cx="-5.5" cy="-139" r="1.5" fill="#2b2422" stroke="none"/><circle cx="5.5" cy="-139" r="1.5" fill="#2b2422" stroke="none"/>
+    <path d="M-9-144q3.5-2.5 7 0M2-144q3.5-2.5 7 0" stroke-width="1.1"/><path d="M-4-131q4 3.5 8 0" stroke="#a5414d" stroke-width="1.4"/>
+    <path d="M-14-158a4 4 0 0 1 5-3M2-163a4 4 0 0 1 6 1M-23-128a4 4 0 0 1 2-6M21-132a4 4 0 0 1 1 6M-26-146a5 5 0 1 1 4 6M24-148a5 5 0 1 0-3 7M-28-124a5 5 0 1 1 4 6M25-126a5 5 0 1 0-3 7M-21-108a4 4 0 1 1 3 5M19-110a4 4 0 1 0-2 6M-6-150a4 4 0 1 1 4 4M8-152a4 4 0 1 0-3 5" stroke="#7c5230" stroke-width="1.1"/>
+    <path d="M-20-80h40M-21-70h42" stroke="#c48a30" stroke-width="1" opacity=".7"/>
+  </g>
+</g></g>
+
+<g id="front" class="mv">
+  <g filter="url(#pd)">
+    <g fill="#d9a3b8"><use href="#blade" transform="translate(-14 760) rotate(-8) scale(1.6)"/><use href="#blade" transform="translate(6 760) rotate(4) scale(1.9)"/><use href="#blade" transform="translate(26 760) rotate(14) scale(1.4)"/></g>
+    <g fill="#79a85a"><use href="#blade" transform="translate(-4 760) rotate(-2) scale(1.3)"/><use href="#blade" transform="translate(16 760) rotate(10) scale(1.5)"/><use href="#blade" transform="translate(38 760) rotate(22) scale(1.1)"/></g>
+    <g fill="#c7c06a"><use href="#blade" transform="translate(330 760) rotate(-18) scale(1.2)"/><use href="#blade" transform="translate(346 760) rotate(-6) scale(1.6)"/><use href="#blade" transform="translate(362 760) rotate(6) scale(1.3)"/><use href="#blade" transform="translate(380 760) rotate(-10) scale(1.7)"/><use href="#blade" transform="translate(398 760) rotate(8) scale(1.2)"/></g>
+    <g fill="#8fb86a"><use href="#blade" transform="translate(338 760) rotate(-4) scale(1.05)"/><use href="#blade" transform="translate(372 760) rotate(12) scale(1.15)"/><use href="#blade" transform="translate(408 760) rotate(-14) scale(1.3)"/></g>
+  </g>
+</g>
+<rect class="night" x="-200" width="800" height="760"/>
+</svg>
+</div>
+
+<nav class="bar" aria-label="Aktionen">
+  <button class="side" id="openList" type="button">Einträge <span id="cnt"></span></button>
+  <button class="plus" id="openAdd" type="button" aria-label="Helium hinzufügen"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5q.5 10 .2 20M5 15.3q10-.5 20 .2"/></svg></button>
+  <div id="fbox"></div>
+</nav>
+
+<div class="shade" id="shade"></div>
+<section class="sheet" id="sAdd" aria-labelledby="hA" role="dialog">
+  <button class="x" type="button" data-close aria-label="Schließen">×</button>
+  <h2 id="hA">Worauf bist du heute stolz?</h2>
+  <form id="f">
+    <input class="field" type="text" id="txt" maxlength="240" placeholder="Ich bin mutig." aria-label="Eintrag" autocomplete="off" enterkeyhint="done">
+    <div class="row"><input class="date" type="date" id="dt" aria-label="Datum"><button class="go" type="submit">Helium rein</button></div>
+  </form>
+</section>
+<section class="sheet" id="sList" aria-labelledby="hL" role="dialog">
+  <button class="x" type="button" data-close aria-label="Schließen">×</button>
+  <h2 id="hL">Dein Helium</h2>
+  <div id="list"></div>
+  <details>
+    <summary>Daten sichern und übertragen</summary>
+    <p>Deine Einträge bleiben nur in diesem Browser. Kopiere sie als Sicherung oder um sie auf ein anderes Gerät zu bringen, und füge sie dort unten wieder ein.</p>
+    <div class="row"><button class="go b" type="button" id="cp">Sicherung kopieren</button><button class="go b" type="button" id="imp">Sicherung laden</button></div>
+    <p><textarea id="bk" aria-label="Sicherung" placeholder="Hier eine Sicherung einfügen"></textarea></p>
+  </details>
+</section>
+<section class="sheet" id="sFly" aria-labelledby="hF" role="dialog">
+  <button class="x" type="button" data-close aria-label="Schließen">×</button>
+  <h2 id="hF">Zeit zu schweben</h2>
+  <p>Etwas Großes ist passiert, das alles ein bisschen besser macht. Was war es?</p>
+  <textarea class="field" id="fn" maxlength="300" placeholder="Die Zusage ist da!"></textarea>
+  <div class="row"><button class="go b" type="button" id="up">Abheben</button></div>
+</section>
+<div class="toast" id="toast" role="status"><span id="tm"></span><button type="button" id="undo">Rückgängig</button></div>
+</div>
+
+<script>
+{
+const KEY='heliumballon.v1';
+let st={entries:[],floating:false,floatAt:null,floatNote:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.entries))st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const[a,b,c]=String(s||today()).split('-').map(Number);return new Date(a,b-1,c)};
+const fmtDay=s=>{if(s===today())return 'Heute';const y=new Date();y.setDate(y.getDate()-1);
+  if(pd(s).toDateString()===y.toDateString())return 'Gestern';
+  return pd(s).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:pd(s).getFullYear()===new Date().getFullYear()?undefined:'numeric'})};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Blüten im Baum: kleine weiße Tupfen */
+{let h='',x=1;const r=()=>(x=(x*16807)%2147483647)/2147483647;
+ for(let i=0;i<70;i++){const a=r()*6.283,d=Math.sqrt(r()),px=72+Math.cos(a)*d*95,py=318+Math.sin(a)*d*80;h+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.2+r()*1.6).toFixed(1)}" opacity="${(.6+r()*.4).toFixed(2)}"/>`}
+ $('blos').innerHTML=h}
+
+/* Ballon: wächst mit jedem Eintrag, bis er den sichtbaren Himmel füllt */
+const svg=$('svg'),HX=239.1,HY=482.6;let sMax=9,view={cx:200,cy:380};
+function measure(){const W=svg.clientWidth||1,H=svg.clientHeight||1,k=Math.max(W/800,H/760),vw=W/k,vh=H/k;
+  view={cx:200,cy:760-vh/2};sMax=1.08*Math.sqrt((vw/2/40)**2+(vh/2/50)**2)}
+const sizeOf=n=>Math.min(sMax,.5+.14*n+.005*n*n);
+let shownN=0,lastT=0;
+function frame(t){
+  const n=st.entries.length;shownN+=reduce?n-shownN:(n-shownN)*.06;
+  if(Math.abs(n-shownN)<.001&&t-lastT<40){requestAnimationFrame(frame);return}lastT=t;
+  const s=sizeOf(shownN),L=56+Math.min(shownN,12)*6;
+  const b=Math.max(0,Math.min(1,(s-1.4)/Math.max(.01,sMax-1.4))),e=b*b*(3-2*b);
+  const sway=reduce?0:Math.sin(t/1500)*5*(1-e);
+  const cx0=HX+14+sway,cy0=HY-L-54*s;
+  const cx=cx0+(view.cx-cx0)*e,cy=cy0+(view.cy-cy0)*e,ky=cy+54*s;
+  $('bal').setAttribute('transform',`translate(${cx.toFixed(1)} ${ky.toFixed(1)}) rotate(${(sway*.6*(1-e)).toFixed(1)}) scale(${s.toFixed(3)})`);
+  $('str').setAttribute('d',`M${HX} ${HY}c-5 5 5 9 0 14M${HX} ${HY}Q${(HX+sway*.3).toFixed(1)} ${((HY+ky)/2).toFixed(1)} ${cx.toFixed(1)} ${(ky+3).toFixed(1)}`);
+  $('str').style.opacity=1-e;
+  $('app').classList.toggle('full',sizeOf(n)>=sMax&&!st.floating);
+  requestAnimationFrame(frame);
+}
+measure();const ro=new ResizeObserver(measure);ro.observe(svg);requestAnimationFrame(frame);
+
+function render(){
+  $('app').classList.toggle('floating',st.floating);
+  const n=st.entries.length;$('cnt').textContent=n?`(${n})`:'';
+  $('fbox').innerHTML=st.floating?`<button class="fly" id="land2" type="button">Landen</button>`:`<button class="fly" id="fly" type="button">Schweben</button>`;
+  const by={};st.entries.forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  const ds=Object.keys(by).sort().reverse();
+  $('list').innerHTML=(st.floating?`<p class="floatnote">Du schwebst seit ${esc(pd(st.floatAt).toLocaleDateString('de-DE',{day:'numeric',month:'long'}))}.</p>`:'')+
+   (ds.length?ds.map(d=>`<div class="day"><h3>${esc(fmtDay(d))}</h3><ul>${by[d].sort((a,b)=>b.ts-a.ts).map(e=>
+    `<li data-id="${esc(e.id)}"><span class="dot ${e.type==='durchbruch'?'durchbruch':''}"></span><span class="t">${esc(e.text)}${e.type==='durchbruch'?'<small>Durchbruch</small>':''}</span><span class="acts"><button data-a="ed" type="button">Ändern</button><button data-a="rm" type="button">Löschen</button></span></li>`).join('')}</ul></div>`).join('')
+    :'<p class="empty">Noch nichts drin. Tipp unten auf das Plus. Auch kleine Dinge zählen: früh aufgestanden, Nein gesagt, eine Seite gelesen.</p>');
+}
+
+let undoFn=null,tt;
+function toast(msg,fn){$('tm').textContent=msg;undoFn=fn;$('undo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4500)}
+$('undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')};
+
+let openS=null;
+function close(){if(openS)openS.classList.remove('on');openS=null;$('shade').classList.remove('on')}
+function open(id,focus){close();openS=$(id);openS.classList.add('on');$('shade').classList.add('on');if(focus)setTimeout(()=>$(focus).focus(),250)}
+$('shade').onclick=close;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('openAdd').onclick=()=>{$('dt').value=today();open('sAdd','txt')};
+$('openList').onclick=()=>open('sList');
+
+$('f').addEventListener('submit',ev=>{ev.preventDefault();const t=$('txt').value.trim();if(!t){$('txt').focus();return}
+  st.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:t,type:'stolz',date:$('dt').value||today(),ts:Date.now()});
+  save();render();$('txt').value='';$('txt').blur();close();toast('Ein bisschen mehr Helium.')});
+
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const li=b.closest('li');if(!li)return;
+  const i=st.entries.findIndex(e=>e.id===li.dataset.id);if(i<0)return;const e=st.entries[i];
+  if(b.dataset.a==='rm'){st.entries.splice(i,1);save();render();toast('Eintrag gelöscht.',()=>{st.entries.splice(i,0,e);save();render()})}
+  if(b.dataset.a==='ed'){const sp=li.querySelector('.t');sp.innerHTML='<input aria-label="Eintrag bearbeiten" maxlength="240" enterkeyhint="done">';const inp=sp.firstChild;inp.value=e.text;inp.focus();
+    let done=false;const fin=ok=>{if(done)return;done=true;if(ok&&inp.value.trim())e.text=inp.value.trim();save();render()};
+    inp.onkeydown=k=>{if(k.key==='Enter')fin(true);if(k.key==='Escape'){k.stopPropagation();fin(false)}};inp.onblur=()=>fin(true)}});
+
+$('fbox').addEventListener('click',ev=>{
+  if(ev.target.id==='fly')open('sFly','fn');
+  if(ev.target.id==='land2'){const p={floating:st.floating,floatAt:st.floatAt};st.floating=false;save();render();toast('Sanft gelandet.',()=>{Object.assign(st,p);save();render()})}});
+$('up').onclick=()=>{const t=$('fn').value.trim()||'Etwas ganz Großes ist passiert';
+  st.entries.push({id:Date.now().toString(36)+'d',text:t,type:'durchbruch',date:today(),ts:Date.now()});
+  st.floating=true;st.floatAt=today();st.floatNote=t;save();close();$('fn').value='';render()};
+
+$('cp').onclick=async()=>{const j=JSON.stringify(st);$('bk').value=j;try{await navigator.clipboard.writeText(j);toast('Sicherung kopiert.')}catch(e){$('bk').select();toast('Text markiert, bitte selbst kopieren.')}};
+$('imp').onclick=()=>{try{const s=JSON.parse($('bk').value);if(!s||!Array.isArray(s.entries))throw 0;const old=JSON.stringify(st);
+  st=Object.assign({entries:[],floating:false,floatAt:null,floatNote:''},s);save();render();toast('Sicherung geladen.',()=>{st=JSON.parse(old);save();render()})}catch(e){toast('Das ist keine Sicherung.')}};
+
+render();
+}
+</script>
+</body>
+</html>
